@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Holdemhouse · Poker mit Freunden am Tisch</title>
+<meta name="description" content="Texas Hold’em für Freunde, die zusammen an einem Tisch sitzen. Jeder spielt am eigenen iPhone.">
+<meta name="theme-color" content="#080506">
+<meta property="og:title" content="Holdemhouse"><meta property="og:description" content="Poker mit Freunden am Tisch"><meta property="og:image" content="https://holdemhouse.de/bilder/vorschau.jpg"><meta property="og:url" content="https://holdemhouse.de/"><link rel="canonical" href="https://holdemhouse.de/">
+<link rel="icon" href="bilder/icon.png"><link rel="apple-touch-icon" href="bilder/icon.png">
+<link rel="preload" href="schriften/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="schriften/schrift.css">
+<script>if(matchMedia('(prefers-reduced-motion:no-preference) and (min-height:30rem)').matches)document.documentElement.classList.add('flow')</script>
+<style>
+:root{color-scheme:dark;--nacht:#0D0508;--wein:#64182F;--papier:#F8F0E4;--rose:#D9B4B8;--gold:#E0BC78;--pfirsich:#FFA777}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{font:400 1.125rem/1.6 var(--text);margin:0;color:var(--papier);background:var(--nacht);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--zier);line-height:1.05;font-weight:560;margin:0;text-wrap:balance;letter-spacing:-.022em}
+h1{font-size:clamp(2.7rem,7.4vw,5.6rem)}h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}h3{font-size:1.65rem;line-height:1.14;letter-spacing:-.014em}
+p{margin:0;color:var(--rose);text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:var(--pfirsich)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(4.5rem,10vw,9rem) max(5vw,1.25rem)}.mitte{max-width:76rem;margin:0 auto}
+.lead{font-size:clamp(1.1rem,1.7vw,1.35rem);max-width:36rem;margin-top:1.2rem}
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:1.6rem;padding:1.1rem max(5vw,1.25rem);max-width:84rem;margin:0 auto}
+nav a{color:var(--papier);text-decoration:none;font-size:1rem;padding:.6rem 0}nav a:first-child{display:flex;align-items:center;gap:.7rem;font:600 1.3rem var(--zier);letter-spacing:-.01em;margin-right:auto}nav img{width:38px;border-radius:9px}
+.held{text-align:center;padding-top:clamp(7rem,13vh,9.5rem);overflow:hidden}
+.held p{margin:1.3rem auto 0;padding:0 1.25rem;max-width:37rem;font-size:clamp(1.12rem,1.8vw,1.4rem)}.held h1{padding:0 1rem}
+.bald{position:relative;z-index:1;display:inline-block;margin-top:1.8rem;background:linear-gradient(#FFC09A,#FF9E69);color:#2A1118;font-weight:650;border-radius:18px;padding:.85rem 1.6rem;box-shadow:0 10px 40px #ff9e6940}
+.szene{margin:clamp(-3.5rem,-3vw,-1rem) auto 0;-webkit-mask:linear-gradient(transparent,#000 22%,#000 86%,transparent);mask:linear-gradient(transparent,#000 22%,#000 86%,transparent)}
+.szene img{width:100%;min-height:34rem;object-fit:cover}
+.arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:3.5rem}
+.art{background:#1D0B13;border-radius:28px;overflow:hidden}.art img{width:100%;aspect-ratio:4/3;object-fit:cover}.art div{padding:1.5rem 1.6rem 1.9rem}.art p{margin-top:.6rem}
+.ablauf{background:radial-gradient(90% 70% at 50% 55%,#74203B,#3B0F20 60%,var(--nacht))}
+.ablauf .mitte,.live{text-align:center}.ablauf .lead,.live .lead{margin-left:auto;margin-right:auto}
+.handys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);max-width:64rem;margin:4rem auto 0;padding:0;list-style:none}
+.handys p{margin-top:.5rem}.handys h3{margin-top:2rem}
+.rahmen{padding:3.2%;background:#070305;border-radius:15% / 7%;box-shadow:0 0 0 1.5px #8c7a80,0 0 0 4px #1d1417,0 45px 80px -25px #000}.rahmen img{width:100%;border-radius:12.5% / 5.8%}
+.ipad{max-width:66rem;margin:3.5rem auto 0;padding:1.5%;background:#070305;border-radius:3.6% / 5%;box-shadow:0 0 0 1.5px #8c7a80,0 0 0 4px #1d1417,0 60px 120px -30px #a12b5070}.ipad img{width:100%;border-radius:2.4% / 3.4%}
+.warum h2{max-width:17em}.tausch{margin-top:clamp(2rem,4vw,3.2rem)}.kopf,.zeile{display:grid;grid-template-columns:1fr 1.15fr;gap:0 clamp(1.5rem,4vw,3.5rem)}
+.kopf span{padding:0 0 .9rem;color:var(--rose);font-size:1.05rem}.kopf span+span{color:var(--gold);padding-left:clamp(1.2rem,2.6vw,2.2rem)}
+.zeile>div{padding:1.7rem 0;border-top:1px solid #ffffff1f}.zeile>div+div{background:#3B0F20;padding:1.7rem clamp(1.2rem,2.6vw,2.2rem);border-top-color:#ffffff14}.zeile:nth-child(2)>div+div{border-radius:24px 24px 0 0;border-top-color:transparent}.zeile:last-child>div+div{border-radius:0 0 24px 24px}
+.marke{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.zeile h3{font-size:1.45rem}.zeile p{margin-top:.45rem}.zeile>div:first-child h3{color:var(--rose)}
+.frei{position:relative;background:#070303;overflow:hidden}.frei .mitte{min-height:min(46vw,40rem);display:flex;align-items:center}.frei .text{position:relative;z-index:1;width:41%}
+.frei img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:30% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.frei ul{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;color:var(--rose);font-size:1rem}.frei b{display:block;color:var(--gold);font:600 1.32rem/1.25 var(--zier);letter-spacing:-.01em;margin-bottom:.25rem}
+.puls{display:flex;align-items:center;gap:clamp(1.5rem,4vw,3.5rem);text-align:left;max-width:56rem;margin:clamp(3rem,6vw,5rem) auto 0}.puls p{margin-top:.7rem}.puls h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.herz{flex:none;position:relative;width:clamp(8rem,17vw,11.5rem);filter:drop-shadow(0 14px 40px #e0304a80);animation:schlag .94s ease-in-out infinite}.herz svg{display:block;fill:#E2334C}.herz b{position:absolute;inset:0 0 10%;display:grid;place-items:center;font:700 clamp(2.6rem,5.4vw,3.7rem) var(--zier)}
+@keyframes schlag{0%,45%,100%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1.01)}36%{transform:scale(1.05)}}
+.fragen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3rem}
+details{border-top:1px solid #4A2231}details:last-child{border-bottom:1px solid #4A2231}summary{cursor:pointer;padding:1.2rem 2.4rem 1.2rem 0;font-weight:600;font-size:1.15rem;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.3rem;top:.75rem;font-size:1.7rem;font-weight:400;color:var(--pfirsich)}details[open] summary::after{content:"–"}details p{padding:0 2rem 1.4rem 0}
+.schluss{text-align:center;background:radial-gradient(80% 120% at 50% 100%,#74203B,var(--nacht))}.schluss img{width:104px;border-radius:24px;margin:0 auto 1.8rem;box-shadow:0 20px 50px #0008}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.8rem;padding:1.6rem 1.25rem 2.6rem;background:#3B0F20}footer p{flex-basis:100%;text-align:center;margin:0 0 .5rem;color:var(--rose);font-size:1rem}footer a{color:var(--papier);text-decoration:none;padding:.6rem 0;font-size:1rem}
+
+/* Scroll-Ablauf: nur mit JavaScript und ohne „Bewegung reduzieren“. --p läuft je Abschnitt von 0 bis 1. */
+.danach{font-weight:600}.warum .klein{font-size:clamp(2.1rem,4.8vw,3.6rem)}.auftakt{padding:clamp(4rem,9vw,8rem) max(5vw,1.25rem) 0}.auftakt h2{max-width:76rem;margin:0 auto;font-size:clamp(2.6rem,7.6vw,6.2rem)}.warum{padding-top:3rem}
+.flow{scroll-padding-top:4.5rem}.flow [data-pin]{--p:0}.flow nav{position:fixed;max-width:none;z-index:9;padding-top:.55rem;padding-bottom:.55rem;transition:background .3s}.flow nav.fest{background:#0d0508c7;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.flow .held{height:210vh;height:210svh;overflow:visible;padding:0}.flow .buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.flow .titel{position:relative;z-index:2;padding-top:clamp(4.8rem,11.5svh,8.5rem);will-change:transform,opacity}
+.flow .titel h1{font-size:clamp(2.7rem,min(7.4vw,12.5svh),5.8rem)}.flow .titel p{max-width:46rem;margin-top:1rem}.flow .titel .bald{margin-top:1.3rem}.flow .szene{position:absolute;inset:auto 0 0;height:61%;margin:0;transform-origin:50% 88%;will-change:transform;backface-visibility:hidden}.flow .szene{-webkit-mask:none;mask:none}.flow .szene::after{content:"";position:absolute;inset:-1px;background:linear-gradient(var(--nacht),transparent 22%,transparent 86%,var(--nacht))}.flow .szene img{height:100%;min-height:0;object-position:50% 60%}
+.flow .schleier{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0D0508 12%,#0d0508d9 34%,transparent 62%,transparent 80%,#0D0508);opacity:0;will-change:opacity}
+.flow .danach{position:absolute;z-index:3;inset:clamp(5.5rem,15svh,9rem) 0 auto;max-width:21em;padding:0 1.25rem;margin:0 auto;font:600 clamp(1.75rem,4.4vw,3.5rem)/1.14 var(--zier);letter-spacing:-.022em;color:var(--papier);text-wrap:balance;opacity:0;will-change:transform,opacity}
+.flow .auftakt{height:230vh;height:230svh;padding:0}.flow .auftakt .buehne{display:grid;place-items:center;padding:0 max(5vw,1.25rem)}.flow .auftakt h2{width:100%;line-height:1.08}.flow .auftakt h2 i{font-style:normal;opacity:calc(.14 + var(--w,0)*.86)}
+.flow .arten{display:block}.flow .art{position:sticky;top:calc(4.6rem + var(--i)*.9rem);height:min(76vh,46rem);height:min(76svh,46rem);margin-bottom:9vh;transform:scale(calc(1 - var(--z,0)*.07));transform-origin:50% 0;box-shadow:0 -20px 60px #0009;border-radius:34px}.flow .art:last-child{margin-bottom:0}
+.flow .art img{width:100%;height:100%;aspect-ratio:auto}.flow .art div{position:absolute;inset:auto 0 0;padding:9rem clamp(1.4rem,4vw,3.2rem) clamp(1.6rem,4vw,2.8rem);background:linear-gradient(transparent,#12060be6 62%)}.flow .art h3{font-size:clamp(2rem,4.4vw,3.4rem)}.flow .art p{font-size:clamp(1.08rem,1.6vw,1.3rem);max-width:33rem;color:var(--papier)}
+.flow .handys{display:grid;grid-template-columns:minmax(0,1fr);position:relative;max-width:none;height:430vh;height:430svh;margin-top:0}.flow .handys li{grid-area:1/1;align-self:start;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;text-align:left;padding-top:3.4rem}
+.flow .handys .rahmen{justify-self:end;width:min(36svh,19rem);padding:min(1.1svh,.6rem);opacity:0;transition:opacity .5s}.flow .handys .an .rahmen{opacity:1}
+.flow .handys .wort{max-width:25rem;opacity:0;transform:translateY(2.2rem);transition:opacity .16s,transform 0s .2s}.flow .handys .an .wort{transform:translateY(-1.5rem)}.flow .handys .jetzt .wort{opacity:1;transform:none;transition:opacity .45s .16s,transform .6s .16s cubic-bezier(.2,.8,.2,1)}.flow .handys h3{margin:0;font-size:clamp(2.4rem,5.4vw,4.4rem)}.flow .handys .wort p{font-size:clamp(1.12rem,1.7vw,1.4rem);margin-top:1rem}
+.flow .ablauf{background:linear-gradient(var(--nacht),#4b1629 16%,#4b1629 86%,var(--nacht))}
+.flow .ipad{--p:0;transform:perspective(1400px) rotateX(calc((1 - var(--p))*38deg)) scale(calc(.8 + var(--p)*.2));transform-origin:50% 100%;will-change:transform}
+.flow .frei{--p:0}.flow .frei img{transform:scale(calc(1.22 - var(--p)*.22));transform-origin:70% 60%}.flow .puls{--p:0}.flow .puls .herz{scale:calc(.45 + var(--p)*.55)}
+.flow .zeigt{opacity:0;transform:translateY(2.4rem);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}.flow .zeigt.da{opacity:1;transform:none}
+@media(max-width:52rem){.kopf{display:none}.zeile,.zeile:last-child{grid-template-columns:1fr;margin-bottom:1.4rem;border:1px solid #ffffff26;border-radius:24px;overflow:hidden}.tausch .zeile>div{border:0;border-radius:0;padding:1.3rem 1.25rem 1.4rem}.tausch .zeile:nth-child(n)>div+div{background:#5A1730;border-radius:0}.zeile>div+div p{color:var(--papier)}.marke{position:static;width:auto;height:auto;clip-path:none;display:flex;align-items:center;gap:.55rem;margin-bottom:.7rem;color:var(--rose);font-size:1rem}.zeile>div+div .marke{color:var(--gold);font-weight:600}.marke img{border-radius:7px}.frei{padding-top:0}.frei .mitte{display:flex;flex-direction:column-reverse;min-height:0}.frei .text{width:auto}.frei img{position:static;width:100vw;max-width:none;height:auto;margin:0 0 -1.5rem;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.puls{flex-direction:column;text-align:center}.arten,.fragen{grid-template-columns:minmax(0,1fr)}.handys{grid-template-columns:minmax(0,17rem);justify-content:center;gap:4rem}nav a:nth-child(2){display:none}.szene{margin-top:-1rem}.szene img{min-height:0}.ipad{margin-top:2.5rem}}
+@media(max-width:52rem){.flow .szene{height:59%}.flow .art{border-radius:28px;height:min(70svh,38rem)}.flow .art img{object-position:50% 30%}.flow .handys{gap:0;grid-template-columns:minmax(0,1fr)}.flow .handys li{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:1.5rem;text-align:center;padding-top:3.2rem}.flow .handys .rahmen{justify-self:center;width:min(29svh,15rem)}.flow .handys .wort{min-height:8.5rem}.flow .handys .wort p{margin-top:.5rem}.flow .frei img{transform-origin:50% 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.karte{transition:none}.herz{animation:none}}
+
+/* Modern und klar: eine Schrift ohne Schnörkel, fast schwarz, viel Ruhe, Farbe kommt aus den Bildern */
+:root{--zier:var(--text);--nacht:#080506;--papier:#FAF7F5;--rose:#B9AFB1;--gold:#FAF7F5;--pfirsich:#FFA777}
+h1,h2,h3,.flow .danach{font-weight:640;letter-spacing:-.034em;word-spacing:.03em;line-height:1.03}
+h2,.warum .klein{font-size:clamp(2.3rem,5.6vw,4.6rem)}h3{font-size:1.5rem;letter-spacing:-.025em;line-height:1.15}.zeile h3{font-size:1.4rem}
+.held h1,.flow .titel h1{font-size:clamp(2.9rem,min(8vw,14svh),7.2rem);line-height:1}.held p{letter-spacing:-.01em}.lead{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.5;margin-top:1.4rem;letter-spacing:-.008em}
+.band{padding-top:clamp(5.5rem,12vw,11rem);padding-bottom:clamp(5.5rem,12vw,11rem)}.warum{padding-top:2rem}
+.bald{background:var(--papier);color:#120B0D;border-radius:99px;box-shadow:none;font-weight:600;padding:.85rem 1.7rem}
+nav a:first-child{font:640 1.2rem var(--text);letter-spacing:-.03em}.flow nav.fest{background:#080506c2}
+.flow .schleier{background:linear-gradient(#080506 12%,#080506d9 34%,transparent 62%,transparent 80%,#080506)}
+.auftakt h2{font-size:clamp(2.7rem,7.6vw,6.4rem);letter-spacing:-.036em}.flow .danach{font-weight:640;letter-spacing:-.035em}
+/* Bisher und mit Holdemhouse: zwei ruhige Spalten */
+.kopf span,.kopf span+span{font-weight:600;color:var(--rose)}.kopf span+span{color:var(--pfirsich)}
+.zeile>div{border-top-color:#ffffff1a}.zeile>div+div,.tausch .zeile:nth-child(n)>div+div{background:#171113}.zeile>div:first-child h3{color:#A0979A}.zeile>div:first-child p{color:#A0979A}.zeile>div+div .marke{color:var(--pfirsich)}
+.art{background:#120D0F}.flow .art div{background:linear-gradient(transparent,#080506e8 64%)}
+.ablauf,.flow .ablauf{background:radial-gradient(60% 34% at 50% 50%,#3a0f20,var(--nacht))}.rahmen,.ipad{box-shadow:0 0 0 1.5px #6b6164,0 0 0 4px #161113,0 40px 90px -30px #000}
+.frei b{font:600 1.12rem/1.3 var(--text);letter-spacing:-.015em}.herz b{font-family:var(--text);letter-spacing:-.04em}
+details,details:last-child{border-color:#ffffff24}summary{font-size:1.2rem;letter-spacing:-.015em;padding-top:1.4rem;padding-bottom:1.4rem}summary::after{top:.95rem;color:var(--rose)}
+.schluss{background:var(--nacht)}.schluss .lead{margin-left:auto;margin-right:auto;max-width:44rem}footer{background:#000}
+@media(max-width:52rem){.held h1,.flow .titel h1{font-size:min(13vw,4rem)}}
+@media(max-width:52rem){.frei{padding-top:0}}
+</style></head><body>
+<nav><a href="index.html"><img src="bilder/icon.png" width="38" height="38" alt="">Holdemhouse</a><a href="#ablauf">So spielt ihr</a><a href="hilfe.html">Hilfe</a></nav>
+<header class="held"><div class="buehne"><div class="titel"><h1>Poker unter Freunden</h1><p>Eure iPhones werden zum Pokertisch.</p><span class="bald">Bald im App Store</span></div>
+<picture class="szene" style="display:block"><source media="(max-width:52rem)" srcset="bilder/held-hoch.jpg?v=23" width="1200" height="1500"><img src="bilder/held.jpg?v=23" srcset="bilder/held-klein.jpg?v=23 1400w, bilder/held.jpg?v=23 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high" alt="Ein Pokertisch mit einem iPad in der Mitte, ringsum iPhones mit Karten und Stapel aus Chips"></picture><div class="schleier" aria-hidden="true"></div><p class="danach">Deine Karten siehst nur du. Den Rest sieht man dir an.</p></div></header>
+<main>
+<section class="auftakt" id="warum" data-pin><div class="buehne"><h2 data-worte>Pokern wollten wir oft. Der Aufwand hat genervt.</h2></div></section>
+<section class="band warum"><div class="mitte"><h2 class="klein">Deshalb gibt es Holdemhouse.</h2>
+<div class="tausch"><div class="kopf" aria-hidden="true"><span>Bisher</span><span>Mit Holdemhouse</span></div>
+<div class="zeile"><div><span class="marke">Bisher</span><h3>Erst mal alles zusammensuchen</h3><p>Ohne Karten, Chips und Dealer-Button gab es keine Runde. Und irgendwas fehlte immer.</p></div><div><span class="marke"><img src="bilder/icon.png" width="26" height="26" alt="">Mit Holdemhouse</span><h3>Eure iPhones reichen</h3><p>Karten, Chips und Dealer-Button sind in der App. Ihr könnt sofort anfangen.</p></div></div>
+<div class="zeile"><div><span class="marke">Bisher</span><h3>Mischen, geben, warten</h3><p>Nach jeder Hand wurde eingesammelt, gemischt und neu ausgeteilt. Das hat viel Zeit gekostet.</p></div><div><span class="marke"><img src="bilder/icon.png" width="26" height="26" alt="">Mit Holdemhouse</span><h3>Die nächste Hand ist gleich da</h3><p>Die App mischt und gibt in Sekunden. So spielt ihr mehr und wartet weniger.</p></div></div>
+<div class="zeile"><div><span class="marke">Bisher</span><h3>Wer hat jetzt gewonnen?</h3><p>Flush oder Straße, wer hat den besseren Kicker, wie wird der Pot geteilt? Das wurde schnell kompliziert.</p></div><div><span class="marke"><img src="bilder/icon.png" width="26" height="26" alt="">Mit Holdemhouse</span><h3>Die App wertet aus</h3><p>Sie erkennt die beste Hand und zeigt sofort, wer gewinnt. Auch Anfänger können direkt mitspielen.</p></div></div>
+</div></div></section>
+<section class="band ablauf" id="ablauf"><div class="mitte"><h2>Hinsetzen und losspielen</h2><p class="lead">Die App mischt, gibt und zählt. Ihr pokert.</p>
+<ol class="handys" data-pin>
+<li><div class="rahmen"><img src="bilder/app-tisch.jpg?v=23" width="660" height="1434" loading="lazy" alt="Ein eröffneter Tisch mit vier Spielern"></div><div class="wort"><h3>Hinsetzen</h3><p>Einer eröffnet den Tisch, die anderen tippen auf „Hinsetzen“.</p></div></li>
+<li><div class="rahmen"><img src="bilder/app-zug.jpg?v=23" width="660" height="1434" loading="lazy" alt="Eine laufende Hand mit Ass und König"></div><div class="wort"><h3>Spielen</h3><p>Mitgehen, erhöhen oder die Karten zum Passen einfach nach oben wischen.</p></div></li>
+<li><div class="rahmen"><img src="bilder/app-schluss.jpg?v=23" width="660" height="1434" loading="lazy" alt="Die Höhepunkte des Abends mit der besten Hand"></div><div class="wort"><h3>Feiern</h3><p>Am Ende gibt es die Hand des Abends, das größte Comeback und die Revanche.</p></div></li>
+</ol></div></section>
+<section class="band" id="arten"><div class="mitte"><h2>Drei Arten zu spielen</h2><p class="lead">Ein paar iPhones genügen. Mit einem iPad in der Mitte wird daraus ein richtiger Pokertisch.</p>
+<div class="arten">
+<article class="art"><img src="bilder/art-handys.jpg?v=23" srcset="bilder/art-handys.jpg?v=23 1200w, bilder/art-handys-gross.jpg?v=23 2200w" sizes="(max-width:52rem) 92vw, 76rem" width="1200" height="900" loading="lazy" alt="iPhones mit Karten auf einem Pokertisch"><div><h3>Nur Handys</h3><p>Karten, Einsätze und Pot sind auf jedem iPhone. Perfekt für unterwegs.</p></div></article>
+<article class="art"><img src="bilder/art-ipad.jpg?v=23" srcset="bilder/art-ipad.jpg?v=23 1200w, bilder/art-ipad-gross.jpg?v=23 2200w" sizes="(max-width:52rem) 92vw, 76rem" width="1200" height="900" loading="lazy" alt="Ein iPad zeigt die Karten in der Tischmitte"><div><h3>Mit iPad</h3><p>Die gemeinsamen Karten liegen in der Mitte und sind von beiden Seiten lesbar. Gesetzt wird am iPhone.</p></div></article>
+<article class="art"><img src="bilder/art-chips.jpg?v=23" srcset="bilder/art-chips.jpg?v=23 1200w, bilder/art-chips-gross.jpg?v=23 2200w" sizes="(max-width:52rem) 92vw, 76rem" width="1200" height="900" loading="lazy" alt="Echte Pokerchips neben iPhone und iPad"><div><h3>Echte Chips</h3><p>Ihr habt einen Pokerkoffer? Dann setzt ihr mit euren eigenen Chips, und die App gibt die Karten.</p></div></article>
+</div></div></section>
+<section class="band live"><div class="mitte"><h2>Raus? Jetzt wird’s spannend.</h2><p class="lead">Wer keine Chips mehr hat, kann live zuschauen. Erlaubt es der Gastgeber, seht ihr alle Karten und Gewinnchancen, am eigenen iPhone oder auf einem zweiten iPad.</p>
+<div class="ipad" data-ein><img src="bilder/app-live.jpg?v=23" width="1600" height="1103" loading="lazy" alt="Die Zuschaueransicht auf dem iPad mit allen Karten, Gewinnchancen und dem Puls eines Spielers"></div>
+<div class="puls" data-ein><div class="herz" aria-hidden="true"><svg viewBox="0 0 32 29"><path d="M16 28C6 20 1 15 1 8.500 1 4 4.500 1 8.500 1c3 0 5.700 1.700 7.500 4.500C17.800 2.700 20.500 1 23.500 1 27.500 1 31 4 31 8.500 31 15 26 20 16 28z"/></svg><b>96</b></div><div><h3>Blufft da jemand? Der Puls verrät’s.</h3><p>Wer mag, verbindet eine passende Smartwatch oder einen Fitness-Tracker. Dann sehen die Zuschauer live, wie das Herz beim <span style="white-space:nowrap">All-in</span> klopft. Am Spieltisch bleibt der Puls geheim, und gespeichert wird er nicht.</p><p class="link"><a href="hilfe.html#puls">Diese Geräte funktionieren</a></p></div></div></div></section>
+<section class="band frei" id="ohne-netz" data-ein><div class="mitte"><div class="text"><h2>Kein Netz? Kein Problem.</h2><p class="lead">Auf der Hütte, im Zug, im Flieger oder am Strand: Eure iPhones verbinden sich direkt miteinander. So könnt ihr überall und jederzeit eine Runde pokern.</p>
+<ul><li><b>Ohne Mobilfunk</b>Auch ohne Internet und ohne WLAN-Netz. Nur WLAN und Bluetooth bleiben am iPhone eingeschaltet.</li><li><b>Ohne Konto</b>Keine Anmeldung, keine E-Mail, kein Passwort.</li><li><b>Ohne Fremde</b>Kein Online-Poker. Am Tisch sitzen nur Leute, die neben dir sitzen.</li><li><b>Ohne Echtgeld</b>Gespielt wird nur um Spielchips.</li></ul></div>
+<img src="bilder/unterwegs.jpg?v=23" width="1800" height="1300" loading="lazy" alt="Vier iPhones mit Karten auf einem Holztisch im Licht einer Laterne"></div></section>
+<section class="band"><div class="mitte fragen"><h2>Gut zu wissen</h2><div>
+<details open><summary>Kann ich online spielen?</summary><p>Nein. Holdemhouse ist nur für Runden im selben Raum. Eure Geräte verbinden sich direkt miteinander. Allein kannst du gegen Bots üben.</p></details>
+<details><summary>Brauchen wir Internet?</summary><p>Nur, um die App zu laden. Beim Spielen verbinden sich die Geräte direkt. Lasst dafür WLAN und Bluetooth eingeschaltet, auch im Flugmodus.</p></details>
+<details><summary>Wie viele können mitspielen?</summary><p>Bis zu acht Geräte: acht iPhones, oder weniger, wenn ein iPad als Tisch oder zum Zuschauen dabei ist.</p></details>
+<details><summary>Welche Geräte brauchen wir?</summary><p>Jeder braucht ein iPhone mit iOS 17 oder neuer. Mit Android geht es nicht. Ein iPad ist kein Muss, es kann aber der Tisch sein oder zum Zuschauen dienen.</p></details>
+<details><summary>Kostet die App etwas?</summary><p>Nein. Sie ist kostenlos, ohne Werbung und ohne Käufe in der App.</p></details>
+<details><summary>Geht es um Geld?</summary><p>Nein. Gespielt wird nur um Spielchips. Sie haben keinen Geldwert, und man kann sie nicht kaufen oder auszahlen. Für Erwachsene.</p></details>
+<details><summary>Was passiert mit meinen Daten?</summary><p>Sie bleiben auf euren Geräten. Es gibt kein Konto und keinen Server. Mehr steht im <a href="datenschutz.html">Datenschutz</a>.</p></details>
+</div></div></section>
+<section class="band schluss"><img src="bilder/icon.png" width="104" height="104" loading="lazy" alt=""><h2>Wer gibt?</h2><p class="lead">Holdemhouse kommt bald. Ruft schon mal die Runde zusammen.</p><span class="bald">Bald im App Store</span></section>
+</main>
+<footer><p>Gegründet von Sidney Langhammer und Luis Frischmuth</p><a href="hilfe.html">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:pokersupport@icloud.com">Kontakt</a></footer>
+<script>{const d=document,flow=d.documentElement.classList.contains('flow');if(flow){
+const alle=q=>[...d.querySelectorAll(q)],klemm=x=>x<0?0:x>1?1:x,nav=d.querySelector('nav'),pin=alle('[data-pin]'),ein=alle('[data-ein]'),arten=alle('.art'),schritte=alle('.handys li'),satz=d.querySelector('[data-worte]');
+satz.innerHTML=satz.textContent.split(' ').map(w=>'<i>'+w+'</i>'+(w.endsWith('.')?'<br>':'')).join(' ');const worte=[...satz.querySelectorAll('i')];arten.forEach((e,i)=>e.style.setProperty('--i',i));
+const ipad=d.querySelector('.ipad'),held=d.querySelector('.held'),[titel,szene,schleier,danach]=['.titel','.szene','.schleier','.danach'].map(q=>held.querySelector(q));
+let weg=1,ist=-1,zuletzt=0,laeuft=false;const mass=()=>{weg=Math.max(1,held.offsetHeight-innerHeight)};
+const kopf=t=>{const ziel=klemm(scrollY/weg),dt=Math.min(50,t-zuletzt||16);zuletzt=t;ist=ist<0?ziel:ist+(ziel-ist)*(1-Math.exp(-dt/70));if(Math.abs(ziel-ist)<.0004)ist=ziel;const p=ist;
+titel.style.opacity=klemm(1-p*3);titel.style.transform=`translate3d(0,${-144*p}px,0)`;szene.style.transform=`translateZ(0) scale(${1+p*.85})`;schleier.style.opacity=klemm(p*4-.9);danach.style.opacity=klemm(p*5-2.4);danach.style.transform=`translate3d(0,${80*(1-p)}px,0)`;
+if(ist!==ziel)requestAnimationFrame(kopf);else laeuft=false};
+const kopfruf=()=>{if(!laeuft&&klemm(scrollY/weg)!==ist){laeuft=true;zuletzt=performance.now();requestAnimationFrame(kopf)}};
+addEventListener('scroll',kopfruf,{passive:true});addEventListener('resize',()=>{mass();kopfruf()});mass();laeuft=true;kopf(0);
+let offen=false;const setz=()=>{offen=false;const h=innerHeight;nav.classList.toggle('fest',scrollY>h*1.1);
+const top=[...pin,...ein,...arten].map(e=>e.getBoundingClientRect()),vor=ipad.previousElementSibling.getBoundingClientRect().bottom;let n=0;
+for(const e of pin){const r=top[n++],p=klemm(-r.top/(r.height-h));e.style.setProperty('--p',p.toFixed(4));
+if(e.classList.contains('auftakt'))worte.forEach((w,i)=>w.style.setProperty('--w',klemm((p*1.3+.12)*worte.length-i).toFixed(3)));
+if(e.classList.contains('handys')){const k=Math.min(2,p*3|0);schritte.forEach((l,i)=>{l.classList.toggle('an',i<=k);l.classList.toggle('jetzt',i===k)})}}
+for(const e of ein){let r=top[n++];if(e.className==='ipad'){r={top:vor}}e.style.setProperty('--p',klemm((h-r.top)/(h*.85)).toFixed(4))}
+arten.forEach((e,i)=>{const f=top[n+i+1];if(f)e.style.setProperty('--z',klemm((h-f.top)/(h*.8)).toFixed(4))})};
+const ruf=()=>{if(!offen){offen=true;requestAnimationFrame(setz)}};addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);setz();
+const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+alle('.band h2,.band .lead,.kopf,.zeile,.frei li,.puls>div:last-child,details').forEach(e=>{e.classList.add('zeigt');io.observe(e)});
+}}</script>
+</body></html>
